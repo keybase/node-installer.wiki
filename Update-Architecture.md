@@ -46,7 +46,6 @@ and take the most recent key, version *n*.
     1. Use a local GPG client to decode and verify this signature, which will be a JSON file of the form below.  The point of this file is to tell the installer
     what the most recent version of the software package and GPG signing keys are,
     to protect against an man-in-the-middle rolling back to earlier versions:
-
 ```json
 {
 	"timestamp" : 1390090842,
@@ -66,7 +65,6 @@ and take the most recent key, version *n*.
     }
 }
 ```
-
     1. Verify that the timestamp is within 10 minutes of the current time.
 1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
     1. Let *m* = `keys.latest`
