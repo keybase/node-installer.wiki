@@ -50,19 +50,19 @@ and take the most recent key, version *n*.
 {
 	"timestamp" : 1390090842,
 	"keys" : {
-	    "latest" : 4,
-	    "all" : {
-		   4 : "222B85B0F90BE2D24CFEB93F47484E50656D16C7",
-		   3 : "1D1A20E57C763DD42258FBC5EE5C12EA6E15DB92"
+		"latest" : 4,
+		"all" : {
+			"4" : "222B85B0F90BE2D24CFEB93F47484E50656D16C7",
+			"3" : "1D1A20E57C763DD42258FBC5EE5C12EA6E15DB92"
 		}
-    },
-    "package" : {
-        "latest" : "0.0.3",
-        "all" : {
-      	   "0.0.3" : "da7bcf6760fe8e4f...",
-      	   "0.0.2" : "fd6d6953d4afaf3a..."
-        }
-    }
+	},
+	"package" : {
+		"latest" : "0.0.3",
+		"all" : {
+			"0.0.3" : "da7bcf6760fe8e4f...",
+			"0.0.2" : "fd6d6953d4afaf3a..."
+		}
+	}
 }
 ```
     1. Verify that the timestamp is within 10 minutes of the current time.
