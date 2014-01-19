@@ -67,9 +67,29 @@ and take the most recent key, version *n*.
 ```
     1. Verify that the timestamp is within 10 minutes of the current time.
 1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
-    1. Let *m* = `keys.latest`
-    1. Download <code>https://dist.keybase.io/<em>n</em>/key-<em>m</em>.asc</code>
+    1. Let _m_ = `keys.latest`
+    1. Download <code>https://dist.keybase.io/<em>n</em>/keys/key-<em>m</em>.asc</code>
+    1. Verify it, and decode the payload, which is also in JSON:
+```json
+{
+	"version" : "4",
+	"new_keys" : {
+		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
+		"timestamp" : "------ BEGIN PGP KEY BLOCK ----- ....",
+	},
+	"revocation" : {
+		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
+		"timestamp" : "------ BEGIN PGP KEY BLOCK ----- ....."
+	}
+}
+```
+    1. Note that there are both keys are certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
+    1. Import the new keys into the keychain
+    1. Revoke the old keys
 1. **Software upgrade protocol**,
+    1. Let `v` be either the version specified to update to, or `package.latest` from the above index file.
+    1. Download <code>https://dist.keybase.io/files/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
+    1. Download the corresponding signature: <code>https://dist.keybase.io/<em>m</em>/sigs/keybase-<em>v</em>.tar.gz.asc</code>
 
 
 ## HTTP Transport Specifics
