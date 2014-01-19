@@ -68,7 +68,7 @@ and take the most recent key, version *n*.
     1. Verify that the timestamp is within 10 minutes of the current time.
 1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
     1. Let *m* = `keys.latest`
-    1. Download `https://dist.keybase.io/_n_/key-_m_.asc`
+    1. Download <code>https://dist.keybase.io/<em>n<em>/key-<em>m</em>.asc</code>
 1. **Software upgrade protocol**,
 
 
