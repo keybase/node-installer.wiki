@@ -88,9 +88,11 @@ and take the most recent key, version *n*.
     1. Revoke the old keys
 1. **Software upgrade protocol**,
     1. Let `v` be either the version specified to update to, or `package.latest` from the above index file.
-    1. Download <code>https://dist.keybase.io/files/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
+    1. Download <code>https://dist.keybase.io/dist/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
     1. Download the corresponding signature: <code>https://dist.keybase.io/<em>m</em>/sigs/keybase-<em>v</em>.tar.gz.asc</code>
-
+    1. Check the tarball against the signature with the code-signing key.
+    1. Run <code>npm install keybase-<em>v</em>.tar.gz</code>, which will
+    mainly copy files over, but will compile the sqlite3 library.
 
 ## HTTP Transport Specifics
 
