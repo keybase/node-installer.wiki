@@ -2,19 +2,19 @@
 
 ## Introduction
 
-The goal of Keybase.io's `node-installer` module is to provide a secure
-install and update of the Kebase.io `node-client` command-line interface.
-Those the standard `npm` installation doesn't provide a mechanism for code
-signing, and instead depends on a secure TLS connection to
-[https://npmjs.org](npmjs.org), and also the end-to-end integrity of
+We built Keybase.io's `node-installer` to securely  install and update the .io
+`node-client` command-line interface. The the standard `npm` installation
+system is fine software, but it isn't secure enough for our needs.  It doesn't
+provide a mechanism for code signing; rather, it depends on a secure TLS
+connection to [https://npmjs.org](npmjs.org), and the end-to-end integrity of
 `npmjs.org`'s serving infrastructure.
 
 ## Threat Model
 
-We're assuming an adversary can man-in-the-middle all transfers between the server
-and the client.  We make the pessimal assumption that an adversary can forge
-HTTPS certificates and therefore can still mount an
-MITM in the case of TLS/HTTPS.
+We're assuming an adversary can man-in-the-middle all transfers between the
+server and the client.  We make the pessimal assumption that an adversary can
+forge HTTPS certificates and therefore can still mount an MITM in the case of
+TLS/HTTPS.
 
 ## Keybase's High-Level Approach
 
