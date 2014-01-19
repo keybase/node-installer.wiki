@@ -1,3 +1,3 @@
 Welcome to the node-installer wiki!
 
-* [Update Architectures](https://github.com/keybase/node-installed/wiki/Update-Architecture)
+* [Update Architectures](https://github.com/keybase/node-installer/wiki/Update-Architecture)

@@ -21,7 +21,7 @@ MITM in the case of TLS/HTTPS.
 The install and update procedure work the same way at a high level. There are four steps:
 
 1.  Find the a local verification key
-1.  Download and verify the most recent timestamp file, which indicates the most recent versions of all sofware components.
+1.  Download and verify the most recent index file, which indicates the most recent versions of all sofware components.
 1.  Perform a key upgrade if necessary
 1.  Download, verify and install the sofware.
 
@@ -42,7 +42,7 @@ and take the most recent key, version *n*.
          1. Check that it maches the key bundled with the installer package.
          1. Install this key into the local GPG keychain.
          1. (As we discuss below, this is the weakest link in the installer security).
-1. Download the latest signed timestamp file, signed with the version that corresponds to your key: <code>https://dist.keybase.io/<em>n</em>/timestamp.asc</code>
+1. Download the latest signed index file, signed with the version that corresponds to your key: <code>https://dist.keybase.io/<em>n</em>/index.asc</code>
     1. Use a local GPG client to decode and verify this signature, which will be a JSON file of the form below.  The point of this file is to tell the installer
     what the most recent version of the software package and GPG signing keys are,
     to protect against an man-in-the-middle rolling back to earlier versions:
@@ -86,7 +86,7 @@ and take the most recent key, version *n*.
     1. Note that there are both keys are certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
     1. Import the new keys into the keychain
     1. Revoke the old keys
-1. **Software upgrade protocol**,
+1. **Software upgrade protocol**
     1. Let `v` be either the version specified to update to, or `package.latest` from the above index file.
     1. Download <code>https://dist.keybase.io/dist/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
     1. Download the corresponding signature: <code>https://dist.keybase.io/<em>m</em>/sigs/keybase-<em>v</em>.tar.gz.asc</code>
@@ -96,13 +96,36 @@ and take the most recent key, version *n*.
 
 ## HTTP Transport Specifics
 
+For most operations, the security of this protocol does not depend upon 
+HTTP or even TLS security.  We still use HTTPS if possible, as an added
+layer of protection, but with the standard CAs.  Earlier versions of the software
+used Keybase's CA, but that extra complication didn't buy much more security,
+so we've simplified mechanism here.
+
 ## How Signing Works
 
-### Timestamp Signature
+Signing work is done by two sets of keys.
 
-### File Signatures
+#### Code Signing Keyset
 
-### Key Signautres
+The more important, secure keyset is called the **code signing keyset**.  This
+keyset is a standard GPG keyset, as output by `gpg --gen-keys`.  As such, it
+consists of two keypairs, a primary keypair, and a subkey pair.  We use this
+keyset for three types of signatures:
+
+   1. Key upgrades and revocations (as in the *Key Upgrade Protocol* above)
+   1. Software distribution signatures, over the code tarballs (as in the *Software Update Protocol* above).
+
+Our intention is to keep this key in cold storage, and only to use it for 
+signatures when a new software package, or a new keypair is distributed.
+We expect the latter to happen extremely infrequently, if at all.
+
+### Index Signing Keyset
+
+The lesser and less secure of the keysets is the **index signing keyset**, which
+we use only to sign the index files.  This signature is reissued once ever minute,
+so we can't keep this key in cold storage.  However, if compromised, an adversary only
+gets the ability to withhold updates, and not to distributed mallicious software.
 
 ## Upgrading Keys
 
