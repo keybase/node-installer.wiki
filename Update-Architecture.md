@@ -38,7 +38,7 @@ Here are the protocol details:
 1. Search the local GPG keyring for all valid signing keys issued by Keybase.io,
 and take the most recent key, version *n*.
     1. If no such key exists: 
-         1. Download <code>https://dist.keybase.io/<em>n</em>/key.json</code>
+         1. Download <code>https://dist.keybase.io/<em>n</em>/keys/code.json</code>
          1. Check that it maches the key bundled with the installer package.
          1. Install this key into the local GPG keychain.
          1. (As we discuss below, this is the weakest link in the installer security).
