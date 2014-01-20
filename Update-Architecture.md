@@ -73,13 +73,19 @@ and take the most recent key, version *n*.
 ```json
 {
 	"version" : "4",
-	"new_keys" : {
-		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
-		"timestamp" : "------ BEGIN PGP KEY BLOCK ----- ....",
+	"keys" : {
+        "code" : {
+            "fingerprint" : "AABBCC...",
+            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+        },
+        "index" : {
+            "fingerprint" : "AABBCC...",
+            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+        },
 	},
 	"revocation" : {
 		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
-		"timestamp" : "------ BEGIN PGP KEY BLOCK ----- ....."
+		"index" : "------ BEGIN PGP KEY BLOCK ----- ....."
 	},
 	"self_sig" : "----- BEGIN PGP MESSAGE ----- ...."
 }
