@@ -80,10 +80,15 @@ and take the most recent key, version *n*.
 	"revocation" : {
 		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
 		"timestamp" : "------ BEGIN PGP KEY BLOCK ----- ....."
-	}
+	},
+	"self_sig" : "----- BEGIN PGP MESSAGE ----- ...."
 }
 ```
-    1. Note that there are both keys are certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
+    1. Note that there are both keys and certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
+    1. Verify the self-signature, as signed with the new key:
+         1. Import the new code key into a temporary keychain.
+         1. Read `self_sig` out of the JSON, and then set it to `null`
+         1. Verify the signature with the new key in the temporary keychain.
     1. Import the new keys into the keychain
     1. Revoke the old keys
 1. **Software upgrade protocol**
