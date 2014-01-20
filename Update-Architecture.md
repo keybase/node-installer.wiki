@@ -72,14 +72,16 @@ and take the most recent key, version *n*.
     1. Verify it, and decode the payload, which is also in JSON:
 ```json
 {
-    "version" : "4",
+    "version" : 4,
     "keys" : {
         "code" : {
             "fingerprint" : "AABBCC...",
+            "userid" : "Keybase Code Signing Key (v4) <code@keybase.io>",
             "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
         },
         "index" : {
-            "fingerprint" : "AABBCC...",
+            "fingerprint" : "1ABCE9...",
+            "userid" : "Keybase Index Signing Key (v4) <index@keybase.io>",
             "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
         },
     },
