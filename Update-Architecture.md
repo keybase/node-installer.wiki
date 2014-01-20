@@ -72,8 +72,8 @@ and take the most recent key, version *n*.
     1. Verify it, and decode the payload, which is also in JSON:
 ```json
 {
-	"version" : "4",
-	"keys" : {
+    "version" : "4",
+    "keys" : {
         "code" : {
             "fingerprint" : "AABBCC...",
             "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
@@ -82,12 +82,12 @@ and take the most recent key, version *n*.
             "fingerprint" : "AABBCC...",
             "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
         },
-	},
-	"revocation" : {
-		"code" : "----- BEGIN PGP KEY BLOCK ----- .....",
-		"index" : "------ BEGIN PGP KEY BLOCK ----- ....."
-	},
-	"self_sig" : "----- BEGIN PGP MESSAGE ----- ...."
+    },
+    "revocation" : {
+        "code" : "----- BEGIN PGP KEY BLOCK ----- .....",
+        "index" : "------ BEGIN PGP KEY BLOCK ----- ....."
+    },
+    "self_sig" : "----- BEGIN PGP MESSAGE ----- ...."
 }
 ```
     1. Note that there are both keys and certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
