@@ -77,12 +77,12 @@ and take the most recent key, version *n*.
         "code" : {
             "fingerprint" : "AABBCC...",
             "userid" : "Keybase Code Signing Key (v4) <code@keybase.io>",
-            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+            "key_data" : "----- BEGIN PGP KEY BLOCK ----- ....."
         },
         "index" : {
             "fingerprint" : "1ABCE9...",
             "userid" : "Keybase Index Signing Key (v4) <index@keybase.io>",
-            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+            "key_data" : "----- BEGIN PGP KEY BLOCK ----- ....."
         },
     },
     "revocation" : {
