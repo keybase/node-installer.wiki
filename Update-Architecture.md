@@ -38,7 +38,7 @@ Here are the protocol details:
 1. Search the local GPG keyring for all valid signing keys issued by Keybase.io,
 and take the most recent key, version *n*.
     1. If no such key exists: 
-         1. Download <code>https://dist.keybase.io/<em>n</em>/keys/code.json</code>
+         1. Download <code>https://dist.keybase.io/<em>n</em>/keyset.json</code>
          1. Check that it maches the key bundled with the installer package.
          1. Install this key into the local GPG keychain.
          1. (As we discuss below, this is the weakest link in the installer security).
@@ -72,24 +72,24 @@ and take the most recent key, version *n*.
     1. Verify it, and decode the payload, which is also in JSON:
 ```json
 {
-    "version" : 4,
     "keys" : {
         "code" : {
             "fingerprint" : "AABBCC...",
-            "userid" : "Keybase Code Signing Key (v4) <code@keybase.io>",
-            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+            "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
+            "userid" : "Keybase.io Code Signing (v4) <code@keybase.io>"
         },
         "index" : {
             "fingerprint" : "1ABCE9...",
-            "userid" : "Keybase Index Signing Key (v4) <index@keybase.io>",
-            "key" : "----- BEGIN PGP KEY BLOCK ----- ....."
+            "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
+            "userid" : "Keybase.io Index Signing (v4) <index@keybase.io>",
         },
     },
     "revocation" : {
         "code" : "----- BEGIN PGP KEY BLOCK ----- .....",
         "index" : "------ BEGIN PGP KEY BLOCK ----- ....."
     },
-    "self_sig" : "----- BEGIN PGP MESSAGE ----- ...."
+    "self_sig" : "----- BEGIN PGP MESSAGE ----- ....",
+    "version" : 4
 }
 ```
     1. Note that there are both keys and certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
