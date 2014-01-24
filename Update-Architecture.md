@@ -38,11 +38,11 @@ Here are the protocol details:
 1. Search the local GPG keyring for all valid signing keys issued by Keybase.io,
 and take the most recent key, version *n*.
     1. If no such key exists: 
-         1. Download <code>https://dist.keybase.io/<em>n</em>/keyset.json</code>
+         1. Download <code>https://dist.keybase.io/sig/files/<em>n</em>/keyset.json</code>
          1. Check that it maches the key bundled with the installer package.
          1. Install this key into the local GPG keychain.
          1. (As we discuss below, this is the weakest link in the installer security).
-1. Download the latest signed index file, signed with the version that corresponds to your key: <code>https://dist.keybase.io/<em>n</em>/index.asc</code>
+1. Download the latest signed index file, signed with the version that corresponds to your key: <code>https://dist.keybase.io/sig/files/<em>n</em>/index.asc</code>
     1. Use a local GPG client to decode and verify this signature, which will be a JSON file of the form below.  The point of this file is to tell the installer
     what the most recent version of the software package and GPG signing keys are,
     to protect against an man-in-the-middle rolling back to earlier versions:
@@ -70,7 +70,7 @@ and take the most recent key, version *n*.
     1. Verify that the timestamp is within 10 minutes of the current time.
 1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
     1. Let _m_ = `keys.latest`
-    1. Download <code>https://dist.keybase.io/<em>n</em>/keys/key-<em>m</em>.asc</code>
+    1. Download <code>https://dist.keybase.io/sig/files/<em>n</em>/keys/key-<em>m</em>.asc</code>
     1. Verify it, and decode the payload, which is also in JSON:
 
         ```json
@@ -99,17 +99,17 @@ and take the most recent key, version *n*.
     1. Note that there are both keys and certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
     1. Verify the self-signature, as signed with the new key:
          1. Import the new code key into a temporary keychain.
-         1. Read `self_sig` out of the JSON, and then set it to `null`
-         1. Verify the signature with the new key in the temporary keychain.
+         1. Read `self_sig` out of the JSON, and then set it to `null`, and hash the JSON-stringify-sorted result.  Hash with SHA512, and output in hex.
+         1. Verify the signature with the new key in the temporary keychain; the signature should contain the 128-character hash computed above, and nothing else.
     1. Import the new keys into the keychain
     1. Revoke the old keys
 1. **Software upgrade protocol**
     1. Let `v` be either the version specified to update to, or `package.latest` from the above index file.
-    1. Download <code>https://dist.keybase.io/dist/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
-    1. Download the corresponding signature: <code>https://dist.keybase.io/<em>m</em>/sigs/keybase-<em>v</em>.tar.gz.asc</code>
+    1. Download <code>https://dist.keybase.io/pkg/files/keybase-<em>v</em>.tar.gz</code>. This is a tarball of a node package will all included dependencies bundled in.
+    1. Download the corresponding signature: <code>https://dist.keybase.io/sig/files/<em>m</em>/keybase-<em>v</em>.tar.gz.asc</code>
     1. Check the tarball against the signature with the code-signing key.
     1. Run <code>npm install keybase-<em>v</em>.tar.gz</code>, which will
-    mainly copy files over, but will compile the sqlite3 library.
+    mainly copy files over, but will also compile the sqlite3 library.
 
 ## HTTP Transport Specifics
 
