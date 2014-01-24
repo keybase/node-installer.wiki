@@ -46,52 +46,56 @@ and take the most recent key, version *n*.
     1. Use a local GPG client to decode and verify this signature, which will be a JSON file of the form below.  The point of this file is to tell the installer
     what the most recent version of the software package and GPG signing keys are,
     to protect against an man-in-the-middle rolling back to earlier versions:
-```json
-{
-	"timestamp" : 1390090842,
-	"keys" : {
-		"latest" : 4,
-		"all" : {
-			"4" : "222B85B0F90BE2D24CFEB93F47484E50656D16C7",
-			"3" : "1D1A20E57C763DD42258FBC5EE5C12EA6E15DB92"
-		}
-	},
-	"package" : {
-		"latest" : "0.0.3",
-		"all" : {
-			"0.0.3" : "da7bcf6760fe8e4f...",
-			"0.0.2" : "fd6d6953d4afaf3a..."
-		}
-	}
-}
-```
+
+        ```json
+        {
+        	"timestamp" : 1390090842,
+        	"keys" : {
+        		"latest" : 4,
+        		"all" : {
+        			"4" : "222B85B0F90BE2D24CFEB93F47484E50656D16C7",
+        			"3" : "1D1A20E57C763DD42258FBC5EE5C12EA6E15DB92"
+        		}
+        	},
+        	"package" : {
+        		"latest" : "0.0.3",
+        		"all" : {
+        			"0.0.3" : "da7bcf6760fe8e4f...",
+        			"0.0.2" : "fd6d6953d4afaf3a..."
+        		}
+        	}
+        }
+        ```
+
     1. Verify that the timestamp is within 10 minutes of the current time.
 1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
     1. Let _m_ = `keys.latest`
     1. Download <code>https://dist.keybase.io/<em>n</em>/keys/key-<em>m</em>.asc</code>
     1. Verify it, and decode the payload, which is also in JSON:
-```json
-{
-    "keys" : {
-        "code" : {
-            "fingerprint" : "AABBCC...",
-            "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
-            "userid" : "Keybase.io Code Signing (v4) <code@keybase.io>"
-        },
-        "index" : {
-            "fingerprint" : "1ABCE9...",
-            "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
-            "userid" : "Keybase.io Index Signing (v4) <index@keybase.io>",
-        },
-    },
-    "revocation" : {
-        "code" : "----- BEGIN PGP KEY BLOCK ----- .....",
-        "index" : "------ BEGIN PGP KEY BLOCK ----- ....."
-    },
-    "self_sig" : "----- BEGIN PGP MESSAGE ----- ....",
-    "version" : 4
-}
-```
+
+        ```json
+        {
+            "keys" : {
+                "code" : {
+                    "fingerprint" : "AABBCC...",
+                    "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
+                    "userid" : "Keybase.io Code Signing (v4) <code@keybase.io>"
+                },
+                "index" : {
+                    "fingerprint" : "1ABCE9...",
+                    "key_data" : "----- BEGIN PGP KEY BLOCK ----- .....",
+                    "userid" : "Keybase Code Signing Key (v4) <code@keybase.io>",
+                }
+            },
+            "revocation" : {
+                "code" : "----- BEGIN PGP KEY BLOCK ----- .....",
+                "index" : "------ BEGIN PGP KEY BLOCK ----- ....."
+            },
+            "self_sig" : "----- BEGIN PGP MESSAGE ----- ....",
+            "version" : 4
+        }
+        ```
+
     1. Note that there are both keys and certs, and for that matter two sets of both. We'll see more on this later, but the install system uses one set of keys for signing software packages, and one set of keys to sign timestamp files.
     1. Verify the self-signature, as signed with the new key:
          1. Import the new code key into a temporary keychain.
