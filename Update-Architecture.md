@@ -3,7 +3,7 @@
 ## Introduction
 
 We built Keybase.io's `node-installer` to securely  install and update the .io
-`node-client` command-line interface. The the standard `npm` installation
+`node-client` command-line interface. The standard `npm` installation
 system is fine software, but it isn't secure enough for our needs.  It doesn't
 provide a mechanism for code signing; rather, it depends on a secure TLS
 connection to [https://npmjs.org](npmjs.org), and the end-to-end integrity of
@@ -68,7 +68,7 @@ and take the most recent key, version *n*.
         ```
 
     1. Verify that the timestamp is within 10 minutes of the current time.
-1. **Key updgrade protocol**, to be followed if _n_ &lt; `keys.latest`
+1. **Key upgrade protocol**, to be followed if _n_ &lt; `keys.latest`
     1. Let _m_ = `keys.latest`
     1. Download <code>https://dist.keybase.io/sig/files/<em>n</em>/keys/key-<em>m</em>.asc</code>
     1. Verify it, and decode the payload, which is also in JSON:
